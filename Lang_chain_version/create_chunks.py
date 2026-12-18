@@ -7,7 +7,7 @@ from pypdf import PdfReader
 SOURCES_DIRECTORY = Path(__file__).resolve().parent.parent / "sources"
 
 
-def main() -> None:
+def load_and_split_pdfs() -> tuple[list[Path], list[Document]]:
     # Verifica che la cartella condivisa delle sorgenti esista prima di cercare i PDF.
     if not SOURCES_DIRECTORY.is_dir():
         raise FileNotFoundError(f"Cartella dei PDF non trovata: {SOURCES_DIRECTORY}")
@@ -44,6 +44,13 @@ def main() -> None:
     )
     # Divide i documenti mantenendo nei chunk i metadati della pagina di origine.
     chunks = splitter.split_documents(documents)
+
+    return pdf_paths, chunks
+
+
+def main() -> None:
+    # Carica i PDF e crea i chunk per mostrarli a schermo.
+    pdf_paths, chunks = load_and_split_pdfs()
 
     # Mostra quanti PDF e chunk sono stati elaborati senza salvarli in un database.
     print(f"PDF letti: {len(pdf_paths)}")
