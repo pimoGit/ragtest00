@@ -1,3 +1,4 @@
 google-genai
 python-dotenv
 chromadb>=1.5.9,<2
+pypdf

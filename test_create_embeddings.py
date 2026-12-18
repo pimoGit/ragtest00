@@ -1,6 +1,41 @@
 import unittest  # Importa il framework di test incluso nella libreria standard di Python.
+from pathlib import Path  # Importa Path per verificare la raccolta dei PDF.
+from tempfile import TemporaryDirectory  # Crea cartelle temporanee per i test.
+from unittest.mock import Mock, patch  # Simula le pagine PDF senza file PDF reali.
 
+from create_embeddings import collect_input_paths, read_input_text  # Importa le funzioni di lettura.
 from text_chunking import split_text_into_chunks  # Importa la funzione da verificare.
+
+
+class InputDocumentTests(unittest.TestCase):  # Verifica la raccolta e l'estrazione dei documenti.
+    def test_folder_without_pdfs_is_rejected(self) -> None:  # Verifica che una cartella vuota non passi inosservata.
+        with TemporaryDirectory() as temporary_directory:  # Prepara una cartella senza PDF.
+            with self.assertRaisesRegex(ValueError, "non contiene file PDF"):  # Si aspetta un errore esplicito.
+                collect_input_paths([Path(temporary_directory)])  # Prova a raccogliere i file mancanti.
+
+    def test_folder_collects_pdf_files_in_sorted_order(self) -> None:  # Verifica la lettura dei PDF nella cartella.
+        with TemporaryDirectory() as temporary_directory:  # Prepara una cartella temporanea isolata.
+            source_folder = Path(temporary_directory)  # Converte il percorso temporaneo in Path.
+            (source_folder / "secondo.pdf").touch()  # Crea il secondo PDF fittizio.
+            (source_folder / "primo.pdf").touch()  # Crea il primo PDF fittizio.
+
+            self.assertEqual(  # Controlla che i PDF siano raccolti in ordine alfabetico.
+                collect_input_paths([source_folder]),  # Espande il percorso della cartella.
+                [source_folder / "primo.pdf", source_folder / "secondo.pdf"],  # Attende entrambi i PDF ordinati.
+            )  # Conclude il controllo dell'elenco.
+
+    def test_pdf_pages_are_joined_into_document_text(self) -> None:  # Verifica l'estrazione del testo dalle pagine.
+        first_page = Mock()  # Crea una pagina simulata.
+        first_page.extract_text.return_value = "Prima pagina."  # Imposta il testo della prima pagina.
+        second_page = Mock()  # Crea una seconda pagina simulata.
+        second_page.extract_text.return_value = "Seconda pagina."  # Imposta il testo della seconda pagina.
+        with patch("create_embeddings.PdfReader") as pdf_reader:  # Evita di richiedere un PDF reale.
+            pdf_reader.return_value.pages = [first_page, second_page]  # Fornisce le pagine simulate al lettore.
+
+            self.assertEqual(  # Verifica che il testo delle pagine sia separato da una riga vuota.
+                read_input_text(Path("documento.pdf")),  # Esegue l'estrazione dal percorso PDF.
+                "Prima pagina.\n\nSeconda pagina.",  # Attende il testo unito nell'ordine delle pagine.
+            )  # Conclude il controllo del testo estratto.
 
 
 class SplitTextIntoChunksTests(unittest.TestCase):  # Raggruppa i test della funzione di chunking.
