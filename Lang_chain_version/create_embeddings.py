@@ -1,3 +1,5 @@
+# TODO: cambiare modello per crediti (huggingface?)
+
 #crea gli embeddings dei chunk creati da create_chunks.py 
 # e li salva in un database persistente Chroma per il retrieval
 
