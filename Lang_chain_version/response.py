@@ -10,7 +10,8 @@ from pydantic import BaseModel, Field
 #continuità con file test_retriever.py per il recupero dei documenti pertinenti alla domanda dell'utente.
 from test_retriever import main as retrieve_documents
 
-
+#definizione di un modello Pydantic per la risposta generata dal modello Gemini.
+#la risposta del modello già prevede la strutturazione in JSON, ma qui si definisce un modello Pydantic per validare e serializzare la risposta.
 class GeneratedAnswer(BaseModel):
     """Risposta del modello e indicazione di sufficienza del contesto recuperato."""
 
@@ -59,7 +60,7 @@ def format_context(documents: list[Document]) -> str:
         )
     return "\n\n".join(context_parts)
 
-
+#genera la risposta a step
 def generate_response() -> tuple[str, list[Document], GeneratedAnswer]:
     # Avvia il retriever esistente, che chiede la domanda e restituisce i chunk pertinenti.
     query, documents = retrieve_documents()

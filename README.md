@@ -13,7 +13,7 @@ Il db utilkizzato da entrami per le richieste è quello centralizzato manuale. (
 
 # TODO:
 - testare "tools/toolsKit" (es. se contesto manda mail a... altrimenti manda a... con testo);
-- testare "runnable sequence" (? o direttamente LangGraph?);
+- testare "runnable sequence" [per funzione "generate_response()" di response.py e/o per sequanza chiamate dei 3 file principali?? ] (? o direttamente LangGraph?);
 
 
 
