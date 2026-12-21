@@ -5,8 +5,22 @@ from dotenv import load_dotenv
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
+from pydantic import BaseModel, Field
+
 #continuità con file test_retriever.py per il recupero dei documenti pertinenti alla domanda dell'utente.
 from test_retriever import main as retrieve_documents
+
+
+class GeneratedAnswer(BaseModel):
+    """Risposta del modello e indicazione di sufficienza del contesto recuperato."""
+
+    risposta: str = Field(description="Risposta in italiano basata sui chunk forniti.")
+    contesto_corrispondente: bool = Field(
+        description=(
+            "True solo se il contesto contiene informazioni sufficienti per rispondere; "
+            "False se non basta."
+        )
+    )
 
 
 # Configurazione del progetto e del modello Gemini usato per generare la risposta finale.
@@ -20,7 +34,9 @@ CHAT_PROMPT_TEMPLATE = ChatPromptTemplate.from_messages(
         (
             "system",
             "Rispondi alla domanda usando solo le informazioni presenti nel contesto. "
-            "Se il contesto non contiene la risposta, dillo chiaramente.",
+            "Se il contesto non contiene informazioni sufficienti, dillo chiaramente e "
+            "imposta contesto_corrispondente a false. Impostalo a true solo quando i "
+            "chunk bastano a formulare la risposta.",
         ),
         (
             "human",
@@ -44,7 +60,7 @@ def format_context(documents: list[Document]) -> str:
     return "\n\n".join(context_parts)
 
 
-def main() -> None:
+def generate_response() -> tuple[str, list[Document], GeneratedAnswer]:
     # Avvia il retriever esistente, che chiede la domanda e restituisce i chunk pertinenti.
     query, documents = retrieve_documents()
 
@@ -63,16 +79,20 @@ def main() -> None:
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY non impostata nel file .env o nell'ambiente.")
 
-    # Crea il modello chat e invia la sequenza di messaggi con i rispettivi ruoli.
+    # Configura Gemini per restituire una risposta conforme allo schema Pydantic.
     chat_model = ChatGoogleGenerativeAI(
         model=CHAT_MODEL_NAME,
         google_api_key=api_key,
-    )
+    ).with_structured_output(GeneratedAnswer)
     response = chat_model.invoke(messages)
+    return query, documents, GeneratedAnswer.model_validate(response)
 
+
+def main() -> None:
+    _, _, response = generate_response()
     # Stampa la risposta generata dal modello.
     print("\nRisposta:")
-    print(response.content)
+    print(response.risposta)
 
 
 if __name__ == "__main__":
