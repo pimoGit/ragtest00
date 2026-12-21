@@ -1,11 +1,11 @@
 import os
 from pathlib import Path
 
-from langchain_core.documents import Document
-from langchain_core.prompts import PromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
-
+from langchain_core.documents import Document
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_google_genai import ChatGoogleGenerativeAI
+#continuità con file test_retriever.py per il recupero dei documenti pertinenti alla domanda dell'utente.
 from test_retriever import main as retrieve_documents
 
 
@@ -13,17 +13,19 @@ from test_retriever import main as retrieve_documents
 PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
 CHAT_MODEL_NAME = "gemini-3.5-flash-lite"
 
-# Definisce il formato delle istruzioni da dare al modello Gemini.
-PROMPT_TEMPLATE = PromptTemplate.from_template(
-    """Rispondi alla domanda usando solo le informazioni nel contesto.
-Se il contesto non contiene la risposta, dillo chiaramente.
-
-Contesto:
-{context}
-
-Domanda: {question}
-
-Risposta:"""
+# Separa le istruzioni permanenti (system) dal messaggio dell'utente (human).
+CHAT_PROMPT_TEMPLATE = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "Rispondi alla domanda usando solo le informazioni presenti nel contesto. "
+            "Se il contesto non contiene la risposta, dillo chiaramente.",
+        ),
+        (
+            "human",
+            "Contesto:\n{context}\n\nDomanda:\n{question}",
+        ),
+    ]
 )
 
 
@@ -45,10 +47,12 @@ def main() -> None:
     # Avvia il retriever esistente, che chiede la domanda e restituisce i chunk pertinenti.
     query, documents = retrieve_documents()
 
-    # Inserisce nel prompt il contesto recuperato e la domanda originale dell'utente.
-    prompt = PROMPT_TEMPLATE.format(
-        context=format_context(documents),
-        question=query,
+    # Compone i messaggi con i ruoli distinti: istruzioni system e richiesta human.
+    messages = CHAT_PROMPT_TEMPLATE.invoke(
+        {
+            "context": format_context(documents),
+            "question": query,
+        }
     )
     print("\nInvio della risposta al modello Gemini...")
 
@@ -58,12 +62,12 @@ def main() -> None:
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY non impostata nel file .env o nell'ambiente.")
 
-    # Crea il modello chat e invia l'intero prompt contenente contesto e domanda.
+    # Crea il modello chat e invia la sequenza di messaggi con i rispettivi ruoli.
     chat_model = ChatGoogleGenerativeAI(
         model=CHAT_MODEL_NAME,
         google_api_key=api_key,
     )
-    response = chat_model.invoke(prompt)
+    response = chat_model.invoke(messages)
 
     # Stampa la risposta generata dal modello.
     print("\nRisposta:")
