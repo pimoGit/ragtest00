@@ -1,4 +1,4 @@
-Progetto di test RAG pipeline completo.
+## Progetto di test RAG pipeline completo.
 
 Prima versione manuale (file di livello root).
 Solo con python e sue librerie/componenti.
@@ -7,6 +7,7 @@ Solo con python e sue librerie/componenti.
 
 Seconda versione LanChain (file nell'apposita cartella).
 Utilizzando i pattern propri del framework.
+-----------------------------------------
 
 Il db utilkizzato da entrami per le richieste è quello centralizzato manuale. (per economia di crediti modello di embedding).
 
