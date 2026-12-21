@@ -14,6 +14,7 @@ PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
 CHAT_MODEL_NAME = "gemini-3.5-flash-lite"
 
 # Separa le istruzioni permanenti (system) dal messaggio dell'utente (human).
+#il contesto potrebbe anche stare nel ruolo system, ma potrebbe prendere info del contesto come istruzioni del sistema.
 CHAT_PROMPT_TEMPLATE = ChatPromptTemplate.from_messages(
     [
         (
