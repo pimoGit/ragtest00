@@ -49,3 +49,4 @@ Usare ChromaDB in modalità persistente locale. La configurazione è in `chroma_
 - Non assumere scelte per database vettoriale, formati dei file, strategia di chunking o gestione delle credenziali senza una richiesta o una decisione esplicita.
 - Gestire gli errori in modo esplicito, soprattutto per cartelle inesistenti, file non leggibili e dipendenze/configurazioni mancanti.
 - Aggiungere dipendenze e test solo quando necessari per il comportamento richiesto e secondo le convenzioni già presenti nel progetto.
+- per i test usa sempre la versione attiva nel venv che è la stessa di quella di riferimento del progetto (python 3.13).

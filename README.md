@@ -1,5 +1,7 @@
 ## Progetto di test RAG pipeline completo.
 
+[venv attivo di ref python 3.13]
+
 Prima versione manuale (file di livello root).
 Solo con python e sue librerie/componenti.
 -----------------------------------------
