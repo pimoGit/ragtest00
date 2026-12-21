@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from test_retriever import main as retrieve_documents
 
 #definizione di un modello Pydantic per la risposta generata dal modello Gemini.
-#la risposta del modello già prevede la strutturazione in JSON, ma qui si definisce un modello Pydantic per validare e serializzare la risposta.
+#la risposta del modello già prevede la strutturazione in JSON, ma qui si definisce un modello Pydantic per validare e serializzare la risposta direttamente dal modello stesso.
 class GeneratedAnswer(BaseModel):
     """Risposta del modello e indicazione di sufficienza del contesto recuperato."""
 

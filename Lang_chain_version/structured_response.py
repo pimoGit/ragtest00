@@ -22,6 +22,7 @@ def main() -> None:
     query, documents, answer = generate_response()
 
     # Completa i campi determinabili dal programma e valida il risultato con Pydantic.
+    #domda e numero chunk contesto sono determinabili dal programma, mentre risposta e contesto_corrispondente vengono dal modello.
     result = StructuredResponse(
         domanda=query,
         risposta=answer.risposta,
