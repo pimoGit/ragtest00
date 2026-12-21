@@ -14,39 +14,7 @@ MODEL_NAME = "gemini-embedding-001"
 OUTPUT_DIMENSIONALITY = 768
 NUMBER_OF_RESULTS = 3
 
-# -- prosssimo step---
-# from langchain_core.documents import Document
-# from langchain_core.prompts import PromptTemplate
-#
-# # Modello di prompt da comporre con la domanda e i chunk recuperati.
-# PROMPT_TEMPLATE = PromptTemplate.from_template(
-#     """Rispondi alla domanda usando solo le informazioni nel contesto.
-# Se il contesto non contiene la risposta, dillo chiaramente.
-#
-# Contesto:
-# {context}
-#
-# Domanda: {question}
-#
-# Risposta:"""
-# )
-#
-#
-# def format_context(documents: list[Document]) -> str:
-#     """Aggiunge fonte e indice a ogni chunk per riconoscerlo nel contesto."""
-#     context_parts = []
-#     for index, document in enumerate(documents, start=1):
-#         source = document.metadata.get("source", "fonte non disponibile")
-#         chunk_index = document.metadata.get("chunk_index", "non disponibile")
-#         context_parts.append(
-#             f"[Estratto {index} - {source}, chunk {chunk_index}]\n"
-#             f"{document.page_content}"
-#         )
-#     return "\n\n".join(context_parts)
-# --fine  prosssimo step---
-
-
-def main() -> None:
+def main() -> tuple[str, list]:
     # Carica la chiave Gemini e verifica che il database manuale esista e contenga dati.
     load_dotenv(PROJECT_DIRECTORY / ".env")
     api_key = os.getenv("GEMINI_API_KEY")
@@ -93,15 +61,7 @@ def main() -> None:
         print(document.page_content)
         print("-" * 30)
 
-    # -- prosssimo step---
-    #     # Prepara il prompt per il passo successivo, senza inviarlo a un modello chat.
-    #     prompt = PROMPT_TEMPLATE.format(
-    #         context=format_context(documents),
-    #         question=query,
-    #     )
-    #     print("\nPrompt preparato (non inviato a un modello chat):")
-    #     print(prompt)
-    # --fine  prosssimo step---
+    return query, documents
 
 
 if __name__ == "__main__":
