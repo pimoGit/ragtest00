@@ -41,6 +41,7 @@ Usare ChromaDB in modalità persistente locale. La configurazione è in `chroma_
 
 ## Approccio didattico e vincoli
 
+- Non eseguire azioni o modifiche non richieste esplicitamente; se un passaggio aggiuntivo sembra utile ma non è stato richiesto, chiedere prima.
 - Implementare soltanto il requisito del passo richiesto; non costruire in anticipo il flusso RAG completo.
 - Preferire funzioni e script Python semplici, con responsabilità chiare e facili da seguire.
 - Per ogni passo, chiarire brevemente input, output e ruolo nel flusso.

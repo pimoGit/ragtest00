@@ -14,6 +14,7 @@ Per ora non va realizzata un'interfaccia frontend: l'interazione avviene diretta
 
 ## Regole di lavoro
 
+- Non eseguire azioni o modifiche non richieste esplicitamente; se un passaggio aggiuntivo sembra utile ma non è stato richiesto, chiedere prima.
 - Implementare solo il minimo indispensabile richiesto per il passo corrente.
 - Procedere per incrementi didattici, spiegando brevemente le scelte e mantenendo il codice leggibile.
 - Non anticipare funzionalità dei passi successivi e non introdurre astrazioni o dipendenze non necessarie.
