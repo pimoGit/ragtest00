@@ -1,8 +1,3 @@
-# TODO: cambiare modello per crediti (huggingface?)
-# prima riprovare in altro giorno
-# oppure meno testo in pdf, giusto per test e finire pipeline
-# step5 -> "retiever" .... (fino a fine risposta modello)
-
 #crea gli embeddings dei chunk creati da create_chunks.py 
 # e li salva in un database persistente Chroma per il retrieval
 
